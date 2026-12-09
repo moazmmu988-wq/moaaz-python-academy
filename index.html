@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#090d18">
+  <meta name="description" content="MOAAZ PYTHON ACADEMY - تعلم Python بالممارسة والتحديات التفاعلية">
+  <title>MOAAZ PYTHON ACADEMY</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.jsdelivr.net/pyodide/v0.27.7/full/pyodide.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#" aria-label="الرئيسية">
+        <span class="brand-mark">Py</span>
+        <span><b>MOAAZ</b><small>PYTHON ACADEMY</small></span>
+      </a>
+      <div class="profile-card">
+        <div class="avatar">M</div>
+        <div><b>المتدرّب</b><small>رحلتك تبدأ من هنا</small></div>
+        <span class="level-pill" id="levelPill">Lv. 1</span>
+      </div>
+      <div class="side-label">مسار التعلم</div>
+      <nav id="courseNav" class="course-nav" aria-label="مراحل التعلم"></nav>
+      <div class="sidebar-bottom">
+        <div class="mini-stat"><span>⚡ نقاط الخبرة</span><b id="sideXP">0 XP</b></div>
+        <div class="mini-stat"><span>🏆 إنجازات</span><b id="sideBadges">0</b></div>
+        <button class="reset-btn" id="resetProgress">إعادة ضبط التقدم</button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <button class="menu-btn" id="menuBtn" aria-label="فتح القائمة">☰</button>
+        <div class="breadcrumb">الأكاديمية <span>/</span> <b id="crumb">لوحة التحكم</b></div>
+        <div class="top-actions">
+          <span class="status-dot" id="runtimeStatus">المحرك غير محمّل</span>
+          <button class="icon-btn" id="themeToggle" title="تغيير المظهر">◐</button>
+        </div>
+      </header>
+
+      <section id="dashboard" class="view active">
+        <div class="hero">
+          <div class="hero-copy">
+            <span class="eyebrow">YOUR CODING JOURNEY STARTS HERE</span>
+            <h1>حوّل أفكارك إلى <em>كود حقيقي.</em></h1>
+            <p>اتعلم Python خطوة بخطوة. افهم الفكرة، اكتب الكود، شغّله، واجتز التحدي بنفسك.</p>
+            <button class="primary-btn" id="continueBtn">كمّل رحلتك <span>←</span></button>
+          </div>
+          <div class="hero-art" aria-hidden="true">
+            <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+            <div class="python-symbol">Py</div><span class="float-code code-a">print("Hello")</span>
+            <span class="float-code code-b">while True:</span><span class="float-chip">BUILD / LEARN / REPEAT</span>
+          </div>
+        </div>
+
+        <div class="stats-grid">
+          <article class="stat-card"><span class="stat-icon purple">⚡</span><div><small>نقاط الخبرة</small><strong id="totalXP">0 XP</strong></div></article>
+          <article class="stat-card"><span class="stat-icon blue">📚</span><div><small>الدروس المكتملة</small><strong id="completedCount">0</strong></div></article>
+          <article class="stat-card"><span class="stat-icon green">🎯</span><div><small>نسبة التقدم</small><strong id="progressPercent">0%</strong></div></article>
+          <article class="stat-card"><span class="stat-icon orange">🏆</span><div><small>الإنجازات</small><strong id="badgeCount">0</strong></div></article>
+        </div>
+
+        <div class="section-heading"><div><span class="eyebrow">YOUR CURRICULUM</span><h2>خريطة Python</h2></div><span class="muted">من الصفر إلى بناء المشاريع</span></div>
+        <div id="moduleGrid" class="module-grid"></div>
+        <div class="note-banner"><span>💡</span><div><b>نصيحة الأكاديمية</b><p>البرمجة مهارة ممارسة. اكتب الكود بنفسك حتى لو أخطأت، فالخطأ جزء من التعلم.</p></div></div>
+      </section>
+
+      <section id="lessonView" class="view">
+        <div class="lesson-layout">
+          <div class="lesson-content">
+            <div class="lesson-topline"><span id="lessonModule" class="tag">المرحلة 1</span><span id="lessonNumber" class="muted">الدرس 1</span></div>
+            <h1 id="lessonTitle">عنوان الدرس</h1>
+            <p id="lessonIntro" class="lesson-intro"></p>
+            <div class="lesson-panel">
+              <h3>🧠 الفكرة ببساطة</h3>
+              <div id="lessonTheory" class="theory"></div>
+            </div>
+            <div class="lesson-panel example-panel">
+              <h3>👀 شوف المثال</h3>
+              <pre><code id="lessonExample"></code></pre>
+              <p id="exampleExplanation" class="muted"></p>
+            </div>
+            <div class="challenge-panel">
+              <div class="challenge-head"><span class="challenge-icon">🎯</span><div><small>مهمتك الحالية</small><h3 id="challengeTitle"></h3></div><span class="xp-tag">+50 XP</span></div>
+              <p id="challengeText"></p>
+              <div class="hint-row"><button id="hintBtn" class="text-btn">💡 تلميح</button><p id="hintText" class="hint-text hidden"></p></div>
+            </div>
+            <div class="lesson-controls">
+              <button class="secondary-btn" id="prevLesson">→ السابق</button>
+              <button class="primary-btn" id="nextLesson" disabled>الدرس التالي ←</button>
+            </div>
+          </div>
+
+          <aside class="workspace">
+            <div class="workspace-head"><div><span class="live-dot"></span><b>مساحة التجربة</b></div><span class="muted">Python 3</span></div>
+            <div class="editor-toolbar"><span>main.py</span><span>● ● ●</span></div>
+            <div class="editor-wrap">
+              <div class="line-numbers" id="lineNumbers">1</div>
+              <textarea id="codeEditor" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-label="محرر كود Python">print("Hello, Python!")</textarea>
+            </div>
+            <div class="run-row"><button class="run-btn" id="runCode">▶ تشغيل الكود</button><button class="clear-btn" id="resetCode">إعادة المثال</button></div>
+            <div class="output-head"><b>النتيجة</b><span id="runTime" class="muted">جاهز للتشغيل</span></div>
+            <pre id="output" class="output" aria-live="polite">اضغط «تشغيل الكود» عشان تشوف النتيجة هنا.</pre>
+            <div id="checkMessage" class="check-message">كمّل المهمة ثم اضغط «تحقق من الحل».</div>
+            <button class="check-btn" id="checkChallenge">✓ تحقق من الحل</button>
+            <div class="keyboard-tip">⌨️ تقدر تستخدم الكيبورد والماوس. اضغط داخل المحرر واكتب كودك.</div>
+          </aside>
+        </div>
+      </section>
+
+      <section id="projectsView" class="view">
+        <div class="section-heading"><div><span class="eyebrow">BUILD SOMETHING REAL</span><h1>مختبر المشاريع</h1><p class="muted">بعد الأساسيات، اجمع مهاراتك في مشاريع صغيرة.</p></div></div>
+        <div class="project-grid" id="projectGrid"></div>
+      </section>
+
+      <section id="glossaryView" class="view">
+        <div class="section-heading"><div><span class="eyebrow">PYTHON DICTIONARY</span><h1>قاموس Python</h1><p class="muted">مصطلحات مهمة هتقابلها خلال رحلتك.</p></div></div>
+        <div class="glossary-list" id="glossaryList"></div>
+      </section>
+
+      <footer class="footer">MOAAZ PYTHON ACADEMY <span>صُنع للتعلّم بالممارسة 💜</span></footer>
+    </main>
+  </div>
+  <div id="toast" class="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>
